@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="calculadora">
+            <h1>Calculadora Científica</h1>
+            
+            <form method="POST" id="calcForm">
+                <!-- Pantalla de resultado -->
+                <div class="display-section">
+                    <div class="expression-display">
+                        <input type="text" id="expression" name="expression" 
+                               placeholder="Escribe tu expresión matemática..." 
+                               value="{{ expression }}"
+                               autocomplete="off">
+                    </div>
+                    
+                    <!-- Mostrar resultado o error -->
+                    <div class="visual-resultado">
+                        {% if error %}
+                            <div class="mensage-error">
+                                ❌ {{ error }}
+                            </div>
+                        {% elif result %}
+                            <div class="mensage-satisfactorio">
+                                ✅ Resultado: <strong>{{ result }}</strong>
+                            </div>
+                        {% else %}
+                            <div class="placeholder-mensage">
+                                Ingresa una expresión y presiona Enter
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Botones de funciones rápidas -->
+                <div class="botones-rapidos">
+                    <button type="button" class="quick-btn" onclick="appendToExpression('pi')">π</button>
+                    <button type="button" class="quick-btn" onclick="appendToExpression('e')">e</button>
+                    <button type="button" class="quick-btn" onclick="appendToExpression('sqrt(')">√</button>
+                    <button type="button" class="quick-btn" onclick="appendToExpression('**')">x²</button>
+                </div>
+
+                <!-- Botones de calculadora -->
+                <div class="botones-grid">
+                    <!-- Fila 1 -->
+                    <button type="button" class="btn btn-function" onclick="appendToExpression('sin(')">sin</button>
+                    <button type="button" class="btn btn-function" onclick="appendToExpression('cos(')">cos</button>
+                    <button type="button" class="btn btn-function" onclick="appendToExpression('tan(')">tan</button>
+                    <button type="button" class="btn btn-operator" onclick="appendToExpression('log')">log</button>
+
+                    <!-- Fila 2 -->
+                    <button type="button" class="btn btn-function" onclick="appendToExpression('ln(')">ln</button>
+                    <button type="button" class="btn btn-function" onclick="appendToExpression('factorial(')">n!</button>
+                    <button type="button" class="btn btn-function" onclick="appendToExpression('(')">(</button>
+                    <button type="button" class="btn btn-operator" onclick="appendToExpression(')')">)</button>
+
+                    <!-- Fila 3 -->
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('+')">+</button>
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('-')">-</button>
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('*')">x</button>
+                    <button type="button" class="btn btn-operator" onclick="appendToExpression('/')">/</button>
+
+                    <!-- Fila 4 -->
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('^')">^</button>
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('.')">.</button>
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('1')">1</button>
+                    <button type="button" class="btn btn-operator" onclick="appendToExpression('2')">2</button>
+
+                    <!-- Fila 5 -->
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('3')">3</button>
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('4')">4</button>
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('5')">5</button>
+                    <button type="button" class="btn btn-operator" onclick="appendToExpression('6')">6</button>
+
+                    <!-- Fila 6 -->
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('7')">7</button>
+                    <button type="button" class="btn btn-number" onclick="appendToExpression('8')">8</button>
+                    <button type="button" class="btn btn-operator" onclick="appendToExpression('9')">9</button>
+                    <button type="button" class="btn btn-operator" onclick="appendToExpression('0')">0</button>
+                </div>
+
+                <!-- Botones de control -->
+                <div class="control-botones">
+                    <button type="button" class="btn btn-clear" onclick="clearExpression()">Limpiar</button>
+                    <button type="button" class="btn btn-backspace" onclick="backspace()">← Atrás</button>
+                    <button type="submit" class="btn btn-equal">=</button>
+                </div>
+            </form>
+
+            <!-- Historial -->
+            <div class="historial-section">
+                <h3>Historial</h3>
+                <div id="history" class="historial">
+                    <p class="historial-vacio">No hay operaciones aún</p>
+                </div>
+                <button type="button" class="btn btn-clear-history" onclick="clearHistory()">Limpiar Historial</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='JS/main.js') }}"></script>
+</body>
+</html>
